@@ -1,2 +1,56 @@
 # Initial Project Setup for Backend of Project_University
 
+## Step 1: - Create Virtual Environment (VE) and Install Django Project
+
+- Open the terminal in VS code and run:
+```bash
+>> python -m venv venv
+>> venv\Scripts\activate
+>> pip install django
+>> django-admin startproject university .
+```
+- Directory Structure
+```text
+Project_University/
+├── Django_Backend/                # Django backend folder
+│   ├── university/         # Main Django project folder
+│   │   ├── __init__.py
+│   │   ├── asgi.py
+│   │   ├── settings/       # Split settings for modularity
+│   │   │   ├── __init__.py
+│   │   │   ├── base.py    # Common settings
+│   │   │   ├── dev.py     # Development-specific settings
+│   │   │   └── prod.py    # Production-specific settings
+│   │   ├── urls.py        # Main URL configuration
+│   │   └── wsgi.py
+│   ├── apps/               # Folder for Django apps (e.g., core, api)
+│   │   └── core/          # Example app for basic functionality
+│   │       ├── __init__.py
+│   │       ├── admin.py
+│   │       ├── apps.py
+│   │       ├── migrations/
+│   │       ├── models.py
+│   │       ├── tests.py
+│   │       └── views.py
+│   ├── static/             # Static files (CSS, JS, etc.)
+│   ├── media/              # User-uploaded files
+│   ├── templates/          # HTML templates (if needed)
+│   ├── logs/               # Log files
+│   │   ├── critical.log
+│   │   └── general.log
+│   ├── .env                # Environmental variables file
+│   ├── manage.py           # Django management script
+│   └── requirements.txt    # Project dependencies
+├── frontend/               # Next.js frontend (not covered here)
+└── README.md               # Basic project documentation             # Basic project documentation
+```
+## Step 2: - Install Dependencies
+```bash
+pip install psycopg2-binary python-dotenv django-cors-headers djangorestframework drf-yasg whitenoise
+```
+- **psycopg2-binary**     - provides a PostgreSQL database adapter for Python
+- **python-dotenv**       - used to load environment variables from a .env file into your Python application.
+- **django-cors-headers** - handles Cross-Origin Resource Sharing (CORS) headers in Django applications.
+- **djangorestframework** - Django REST Framework (DRF), a powerful and flexible toolkit for building Web APIs.
+- **drf-yasg**            - generates Swagger/OpenAPI specifications for your Django REST Framework APIs.
+- **whitenoise**          - simplifies serving static files (like CSS, JavaScript, and images) in Django applications, especially in production environments.
