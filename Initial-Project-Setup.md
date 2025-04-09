@@ -46,7 +46,8 @@ Project_University/
 ```
 ## Step 2: - Install Dependencies
 ```bash
-pip install psycopg2-binary python-dotenv django-cors-headers djangorestframework drf-yasg whitenoise
+pip install psycopg2-binary python-dotenv django-cors-headers djangorestframework drf-yasg whitenoise 
+pip install djangorestframework_simplejwt django-debug-toolbar Pillow django-filter
 ```
 - **psycopg2-binary**     - provides a PostgreSQL database adapter for Python
 - **python-dotenv**       - used to load environment variables from a .env file into your Python application.
@@ -54,3 +55,45 @@ pip install psycopg2-binary python-dotenv django-cors-headers djangorestframewor
 - **djangorestframework** - Django REST Framework (DRF), a powerful and flexible toolkit for building Web APIs.
 - **drf-yasg**            - generates Swagger/OpenAPI specifications for your Django REST Framework APIs.
 - **whitenoise**          - simplifies serving static files (like CSS, JavaScript, and images) in Django applications, especially in production environments.
+- **django-debug-toolbar** - or the debug toolbar
+- **djangorestframework_simplejwt**: 
+- **Pillow** -  To handle Image files
+- **django-filter**
+## Step 3: Environment Variables Setup
+
+- In the project root folder, create a .env file to securely store sensitive data
+
+## Step 4: Split and Configure settings.py
+
+- Replace the default settings.py with a settings/ folder containing:
+  - **__init__**:
+  - **base.py**: Common settings for all environments.
+  - **dev.py**: Development-specific settings.
+  - **prod.py**: Production-specific settings
+
+## Step 5: add University/utils.py 
+    Custom exception handler to enhance DRF error responses with additional context.
+
+## Step 6: update university/urls.py
+
+## Step 7: update manage.py
+replace line
+ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'university.settings')
+
+with
+
+```python
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'university.settings.dev')  # Use dev for 
+```
+
+***
+
+
+
+
+
+
+
+
+
+
