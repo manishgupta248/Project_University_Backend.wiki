@@ -48,6 +48,7 @@ Project_University/
 ```bash
 pip install psycopg2-binary python-dotenv django-cors-headers djangorestframework drf-yasg whitenoise 
 pip install djangorestframework_simplejwt django-debug-toolbar Pillow django-filter django-currentuser
+pip install django-import-export, openpyxl
 ```
 - **psycopg2-binary**     - provides a PostgreSQL database adapter for Python
 - **python-dotenv**       - used to load environment variables from a .env file into your Python application.
@@ -59,6 +60,8 @@ pip install djangorestframework_simplejwt django-debug-toolbar Pillow django-fil
 - **djangorestframework_simplejwt**: 
 - **Pillow** -  To handle Image files
 - **django-filter**
+- **django-import-export** - To add Import-Export Feature in admin.py
+- **openpyxl** -  to handle excel file in admin.py
 
 
 ## Step 3: Environment Variables Setup
