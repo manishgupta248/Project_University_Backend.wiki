@@ -47,7 +47,7 @@ Project_University/
 ## Step 2: - Install Dependencies
 ```bash
 pip install psycopg2-binary python-dotenv django-cors-headers djangorestframework drf-yasg whitenoise 
-pip install djangorestframework_simplejwt django-debug-toolbar Pillow django-filter
+pip install djangorestframework_simplejwt django-debug-toolbar Pillow django-filter django-currentuser
 ```
 - **psycopg2-binary**     - provides a PostgreSQL database adapter for Python
 - **python-dotenv**       - used to load environment variables from a .env file into your Python application.
@@ -59,6 +59,8 @@ pip install djangorestframework_simplejwt django-debug-toolbar Pillow django-fil
 - **djangorestframework_simplejwt**: 
 - **Pillow** -  To handle Image files
 - **django-filter**
+
+
 ## Step 3: Environment Variables Setup
 
 - In the project root folder, create a .env file to securely store sensitive data
@@ -70,7 +72,7 @@ pip install djangorestframework_simplejwt django-debug-toolbar Pillow django-fil
   - **base.py**: Common settings for all environments.
   - **dev.py**: Development-specific settings.
   - **prod.py**: Production-specific settings
-
+  - **django-currentuser**: - For audit fields
 ## Step 5: add University/utils.py 
     Custom exception handler to enhance DRF error responses with additional context.
 
