@@ -16,9 +16,13 @@ INSTALLED_APPS = [
 ```
 ## Step 2: Custom User Model
 
-- Create Authentication model in authentication/models.py:
+- Create Custom user model in [authentication/models.py](https://github.com/manishgupta248/Project_University_Backend/blob/main/authentication/models.py):
 
- [authentication/model.py](https://github.com/manishgupta248/Project_University_Backend/blob/main/authentication/models.py)
+- Register Custom user model by adding following in university/settings/base.py
+
+```python
+          AUTH_USER_MODEL = 'authentication.CustomUser'
+```
 
 ## API Documentation
 
