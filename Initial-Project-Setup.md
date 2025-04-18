@@ -62,6 +62,7 @@ Project_University/
 - **django-filter**
 - **django-import-export** - To add Import-Export Feature in admin.py
 - **openpyxl** -  to handle excel file in admin.py
+- **django-currentuser**: - For audit fields
 
 
 ## Step 3: Environment Variables Setup
@@ -88,7 +89,8 @@ Project_University/
   - [**base.py**](https://github.com/manishgupta248/Project_University_Backend/blob/main/university/settings/base.py): Common settings for all environments.
   - [**dev.py**](https://github.com/manishgupta248/Project_University_Backend/blob/main/university/settings/dev.py): Development-specific settings.
   - [**prod.py**](https://github.com/manishgupta248/Project_University_Backend/blob/main/university/settings/prod.py): Production-specific settings
-  - **django-currentuser**: - For audit fields
+- delete university/settings.py
+  
 ## Step 5: add University/utils.py 
     Custom exception handler to enhance DRF error responses with additional context.
 
