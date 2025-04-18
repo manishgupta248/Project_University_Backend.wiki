@@ -67,6 +67,10 @@ Project_University/
 ## Step 3: Environment Variables Setup
 
 - In the project root folder, create a .env file to securely store sensitive data
+```bash
+>> echo > .env
+```
+- updated backend/.env
 
 ## Step 4: Split and Configure settings.py
 
