@@ -86,8 +86,8 @@ Project_University/
 - update the files
   - **__init__.py**: 
   - [**base.py**](https://github.com/manishgupta248/Project_University_Backend/blob/main/university/settings/base.py): Common settings for all environments.
-  - **dev.py**: Development-specific settings.
-  - **prod.py**: Production-specific settings
+  - [**dev.py**](https://github.com/manishgupta248/Project_University_Backend/blob/main/university/settings/dev.py): Development-specific settings.
+  - [**prod.py**](https://github.com/manishgupta248/Project_University_Backend/blob/main/university/settings/prod.py): Production-specific settings
   - **django-currentuser**: - For audit fields
 ## Step 5: add University/utils.py 
     Custom exception handler to enhance DRF error responses with additional context.
