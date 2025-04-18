@@ -8,6 +8,7 @@
 >> venv\Scripts\activate
 >> pip install django
 >> django-admin startproject university .
+>> mkdir static
 ```
 - Directory Structure
 ```text
@@ -103,11 +104,44 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'university.settings.dev')  # Us
 ```
 
 ## Step 6: add University/utils.py 
-    Custom exception handler to enhance DRF error responses with additional context.
+- To create custom exception handler to enhance DRF error responses with additional context, create utils.py in project folder
+```bash
+>> echo > university/utils.py
+```
+- [Update university/utils.py](https://github.com/manishgupta248/Project_University_Backend/blob/main/university/utils.py)
 
-## Step 6: update university/urls.py
+## Step 7: update university/urls.py
 
+- [update university/urls.py](https://github.com/manishgupta248/Project_University_Backend/blob/main/university/urls.py)
 
+## Step 8: verify the setup 
+
+- To verify the initial setup :
+
+- Make sure the database exist in PostGRE (Follow steps to create database) and update its name in .env file
+
+- Temporary Comment out following settings in base.py 
+- - #'authentication.apps.AuthenticationConfig',
+- - # AUTH_USER_MODEL = 'authentication.CustomUser'
+- - # 'DEFAULT_AUTHENTICATION_CLASSES': ('authentication.authentication.CookieJWTAuthentication',),
+
+- Also comment out in urls.py 
+- - # path("auth/", include(("authentication.urls", "authentication"), namespace="auth")),
+
+- Run following commands 
+
+```bash
+>> py manage.py check
+>> py manage.py runserver
+```
+### Note:
+- Comments out additional settings and urls, if not yet implemented to resolve the errors.
+- do not run migrations before setting up Authentication App 
+
+## Next Steps
+
+- Create PostGRE SQL Database
+- Setup Authentication App 
 
 ***
 
