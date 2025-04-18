@@ -73,14 +73,19 @@ Project_University/
 - [updated backend/.env](https://github.com/manishgupta248/Project_University_Backend/blob/main/.env)
 
 ## Step 4: Split and Configure settings.py
-- Create a folder university/settings
+
+- Create and Replace the default settings.py with a folder university/settings with files __init__.py, base.py, dev.py and prod.py
 ```bash
 >> mkdir university/settings
+>> echo > university/settings/__init__.py
+>> echo > university/settings/base.py
+>> echo > university/settings/dev.py 
+>> echo > university/settings/prod.py
 ```
 
-- Replace the default settings.py with a settings/ folder containing:
-  - **__init__**:
-  - **base.py**: Common settings for all environments.
+- update the files
+  - **__init__.py**: 
+  - [**base.py**](https://github.com/manishgupta248/Project_University_Backend/blob/main/university/settings/base.py): Common settings for all environments.
   - **dev.py**: Development-specific settings.
   - **prod.py**: Production-specific settings
   - **django-currentuser**: - For audit fields
