@@ -140,7 +140,7 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'university.settings.dev')  # Us
 
 ## Next Steps
 
-- Setup Authentication App 
+- [Setup Authentication App](https://github.com/manishgupta248/Project_University_Backend/wiki/JWT-Authentication) 
 
 ***
 
