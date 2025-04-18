@@ -122,11 +122,11 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'university.settings.dev')  # Us
 
 - Temporary Comment out following settings in base.py 
 - - #'authentication.apps.AuthenticationConfig',
-- - # AUTH_USER_MODEL = 'authentication.CustomUser'
-- - # 'DEFAULT_AUTHENTICATION_CLASSES': ('authentication.authentication.CookieJWTAuthentication',),
+- - # 'AUTH_USER_MODEL = 'authentication.CustomUser''
+- - # ''DEFAULT_AUTHENTICATION_CLASSES': ('authentication.authentication.CookieJWTAuthentication',),'
 
 - Also comment out in urls.py 
-- - # path("auth/", include(("authentication.urls", "authentication"), namespace="auth")),
+- - # 'path("auth/", include(("authentication.urls", "authentication"), namespace="auth")),'
 
 - Run following commands 
 
