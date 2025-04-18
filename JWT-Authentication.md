@@ -1,18 +1,23 @@
 # JWT Authentication with httpOnly Cookie.
 
-## Implementation
+## Step 1: Create app
 - Start an app 'authentication' to implement JWT Authentication System
+
 ```bash
-python manage.py startapp authentication
+>> python manage.py startapp authentication
 ```
 - Register app in settings/ base.py
+
 ```python
 INSTALLED_APPS = [
      ...,
    'authentication.apps.AuthenticationConfig',
 ]
 ```
+## Step 2: Custom User Model
+
 - Create Authentication model in authentication/models.py:
+
  [authentication/model.py](https://github.com/manishgupta248/Project_University_Backend/blob/main/authentication/models.py)
 
 ## API Documentation
