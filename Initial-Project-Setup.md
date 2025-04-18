@@ -70,7 +70,7 @@ Project_University/
 ```bash
 >> echo > .env
 ```
-- updated backend/.env
+- [updated backend/.env](https://github.com/manishgupta248/Project_University_Backend/blob/main/.env)
 
 ## Step 4: Split and Configure settings.py
 
