@@ -46,9 +46,9 @@ Project_University/
 ```
 ## Step 2: - Install Dependencies
 ```bash
-pip install psycopg2-binary python-dotenv django-cors-headers djangorestframework drf-yasg whitenoise 
-pip install djangorestframework_simplejwt django-debug-toolbar Pillow django-filter django-currentuser
-pip install django-import-export, openpyxl
+>> pip install psycopg2-binary python-dotenv django-cors-headers djangorestframework drf-yasg whitenoise 
+>> pip install djangorestframework_simplejwt django-debug-toolbar Pillow django-filter django-currentuser
+>> pip install django-import-export, openpyxl
 ```
 - **psycopg2-binary**     - provides a PostgreSQL database adapter for Python
 - **python-dotenv**       - used to load environment variables from a .env file into your Python application.
