@@ -118,7 +118,7 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'university.settings.dev')  # Us
 
 - To verify the initial setup :
 
-- Make sure the database exist in PostGRE (Follow steps to create database) and update its name in .env file
+- Make sure the database exist in PostGRE ([Follow steps to create database](https://github.com/manishgupta248/Project_University_Backend/wiki/PostGRE-Database-Integration)) and update its name in .env file
 
 - Temporary Comment out following settings in base.py 
 - - #'authentication.apps.AuthenticationConfig',
