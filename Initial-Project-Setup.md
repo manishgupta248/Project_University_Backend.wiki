@@ -73,6 +73,10 @@ Project_University/
 - [updated backend/.env](https://github.com/manishgupta248/Project_University_Backend/blob/main/.env)
 
 ## Step 4: Split and Configure settings.py
+- Create a folder university/settings
+```bash
+>> mkdir university/settings
+```
 
 - Replace the default settings.py with a settings/ folder containing:
   - **__init__**:
