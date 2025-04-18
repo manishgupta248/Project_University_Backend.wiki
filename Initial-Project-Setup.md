@@ -140,7 +140,6 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'university.settings.dev')  # Us
 
 ## Next Steps
 
-- Create PostGRE SQL Database
 - Setup Authentication App 
 
 ***
