@@ -89,14 +89,10 @@ Project_University/
   - [**base.py**](https://github.com/manishgupta248/Project_University_Backend/blob/main/university/settings/base.py): Common settings for all environments.
   - [**dev.py**](https://github.com/manishgupta248/Project_University_Backend/blob/main/university/settings/dev.py): Development-specific settings.
   - [**prod.py**](https://github.com/manishgupta248/Project_University_Backend/blob/main/university/settings/prod.py): Production-specific settings
-- delete university/settings.py
-  
-## Step 5: add University/utils.py 
-    Custom exception handler to enhance DRF error responses with additional context.
 
-## Step 6: update university/urls.py
+- Delete university/settings.py
 
-## Step 7: update manage.py
+## Step 5: update manage.py
 replace line
  os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'university.settings')
 
@@ -105,6 +101,13 @@ with
 ```python
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'university.settings.dev')  # Use dev for 
 ```
+
+## Step 6: add University/utils.py 
+    Custom exception handler to enhance DRF error responses with additional context.
+
+## Step 6: update university/urls.py
+
+
 
 ***
 
