@@ -121,12 +121,12 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'university.settings.dev')  # Us
 - Make sure the database exist in PostGRE ([Follow steps to create database](https://github.com/manishgupta248/Project_University_Backend/wiki/PostGRE-Database-Integration)) and update its name in .env file
 
 - Temporary Comment out following settings in base.py 
-- - #'authentication.apps.AuthenticationConfig',
-- - # 'AUTH_USER_MODEL = 'authentication.CustomUser''
-- - # ''DEFAULT_AUTHENTICATION_CLASSES': ('authentication.authentication.CookieJWTAuthentication',),'
+  - #'authentication.apps.AuthenticationConfig',
+  - #'AUTH_USER_MODEL = 'authentication.CustomUser''
+  - #''DEFAULT_AUTHENTICATION_CLASSES': ('authentication.authentication.CookieJWTAuthentication',),'
 
 - Also comment out in urls.py 
-- - # 'path("auth/", include(("authentication.urls", "authentication"), namespace="auth")),'
+  - #'path("auth/", include(("authentication.urls", "authentication"), namespace="auth")),'
 
 - Run following commands 
 
