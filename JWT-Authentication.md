@@ -4,7 +4,7 @@
 - Start an app 'authentication' to implement JWT Authentication System
 
 ```bash
->> python manage.py startapp authentication
+       >> python manage.py startapp authentication
 ```
 - Register app in settings/ base.py
 
@@ -37,6 +37,34 @@ INSTALLED_APPS = [
        >> py manage.py createsuperuser
 ```
 
+# Step 2: Create serializers, viewsets and urls
+
+- Create new files authentication/serializers.py, authentication/urls.py and authentication/authentication.py
+
+```bash 
+       >> echo > authentication/serializers.py
+       >> echo > authentication/urls.py
+       >> echo > authentication/authentication.py
+```
+- Update [authentication/serializers.py](https://github.com/manishgupta248/Project_University_Backend/blob/main/authentication/serializers.py)
+
+- Update [authentication/views.py](https://github.com/manishgupta248/Project_University_Backend/blob/main/authentication/views.py)
+
+- Update [authentication/authentication.py](https://github.com/manishgupta248/Project_University_Backend/blob/main/authentication/authentication.py)
+
+- Update [authentication/urls.py](https://github.com/manishgupta248/Project_University_Backend/blob/main/authentication/urls.py)
+
+- Add authentication Urls in university/urls.py by adding :
+```python
+         path("auth/", include(("authentication.urls", "authentication"), namespace="auth")),
+```
+
+## Step 3
+- Register custom user model in [authentication/admin.py](https://github.com/manishgupta248/Project_University_Backend/blob/main/authentication/admin.py)
+
+## Step 4
+
+- Verify APIs endpoints through Postman
 
 ## API Documentation
 
