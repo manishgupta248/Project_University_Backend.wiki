@@ -23,6 +23,20 @@ INSTALLED_APPS = [
 ```python
           AUTH_USER_MODEL = 'authentication.CustomUser'
 ```
+- create folder media/profile_pics and place a file default.jpg for user Profile
+
+- Apply Migrations by following commands 
+
+```bash
+       >> py manage.py makemigrations
+       >> py manage.py migrate
+```
+- Create Superuser
+
+```bash
+       >> py manage.py createsuperuser
+```
+
 
 ## API Documentation
 
