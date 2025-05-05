@@ -75,3 +75,143 @@ Summary
 The 'university' Django backend is a robust, secure, and scalable foundation for a Django-Next.js boilerplate. It features a modular settings structure, PostgreSQL database integration, REST API support with DRF, and pre-configured JWT authentication (to be implemented). The project emphasizes security with CSRF, XSS, and HSTS protections, supports CORS for frontend integration, and includes development tools like Django Debug Toolbar. Logging, custom exception handling, and startup validation ensure reliability, while static/media file handling and OpenAPI documentation enhance usability. The backend is well-prepared for both development and production environments, with clear separation of concerns and extensibility for future features like JWT-based HTTP-only authentication.
 
 This setup provides a strong starting point for building a modern web application with Django and Next.js, particularly for projects requiring secure authentication and API-driven interactions.
+
+
+<html>
+<body>
+<!--StartFragment--><h3 dir="auto">Summary of the Authentication System</h3>
+<p dir="auto" style="white-space: pre-wrap;">The <span>authentication</span> app implements a <strong>JWT-based authentication system</strong> with the following features:</p>
+<ol dir="auto">
+<li><strong>Custom User Model</strong>:
+<ul dir="auto">
+<li>A <span>CustomUser</span> model extends Django’s <span>AbstractBaseUser</span> and <span>PermissionsMixin</span>, with fields for <span>email</span> (unique identifier), <span>first_name</span>, <span>last_name</span>, <span>is_active</span>, <span>is_staff</span>, and <span>is_student</span>.</li>
+<li>Uses a custom <span>CustomUserManager</span> to handle user creation and superuser creation without requiring a username.</li>
+</ul>
+</li>
+<li><strong>JWT Authentication</strong>:
+<ul dir="auto">
+<li>Utilizes <span>rest_framework_simplejwt</span> for JWT handling, with tokens stored in HTTP-only cookies (<span>access_token</span> and <span>refresh_token</span>).</li>
+<li>Implements a custom <span>CookieJWTAuthentication</span> class to authenticate requests by extracting and validating JWTs from cookies.</li>
+</ul>
+</li>
+<li><strong>Token Management</strong>:
+<ul dir="auto">
+<li><strong>Access Token</strong>: Short-lived (15 minutes, as configured in <span>settings/base.py</span>).</li>
+<li><strong>Refresh Token</strong>: Longer-lived (1 day) with rotation and blacklisting support.</li>
+<li>Tokens are set as HTTP-only, secure, and strict SameSite cookies to prevent XSS attacks.</li>
+</ul>
+</li>
+<li><strong>Serializers</strong>:
+<ul dir="auto">
+<li><span>CustomUserSerializer</span>: For user data serialization.</li>
+<li><span>CustomTokenObtainPairSerializer</span>: Extends SimpleJWT’s serializer to include user data in token responses and set tokens in HTTP-only cookies.</li>
+<li><span>UserRegistrationSerializer</span>: Handles user registration with password validation.</li>
+</ul>
+</li>
+<li><strong>Views</strong>:
+<ul dir="auto">
+<li><strong>User Registration</strong>: Allows new users to register with email, password, and optional profile details.</li>
+<li><strong>Token Management</strong>: Includes endpoints for obtaining, refreshing, and verifying tokens, with tokens returned in cookies rather than response bodies.</li>
+<li><strong>User Profile</strong>: Provides access to authenticated users’ profile data.</li>
+<li><strong>Logout</strong>: Clears tokens and blacklists refresh tokens for secure logout.</li>
+</ul>
+</li>
+<li><strong>Permissions</strong>:
+<ul dir="auto">
+<li>Uses <span>IsAuthenticated</span> permission for protected endpoints (e.g., user profile, logout).</li>
+<li>Allows unauthenticated access for public endpoints like registration and token obtainment.</li>
+</ul>
+</li>
+<li><strong>Security</strong>:
+<ul dir="auto">
+<li>Enforces password validation via Django’s built-in validators.</li>
+<li>Uses HTTP-only cookies to mitigate XSS risks.</li>
+<li>Supports CSRF protection and secure cookie settings (configurable per environment).</li>
+</ul>
+</li>
+<li><strong>Integration with Settings</strong>:
+<ul dir="auto">
+<li>Relies on configurations from <span>settings/base.py</span> (e.g., <span>SIMPLE_JWT</span>, <span>AUTH_USER_MODEL</span>, <span>REST_FRAMEWORK</span>).</li>
+<li>Adapts to development (<span>dev.py</span>) and production (<span>prod.py</span>) environments, with relaxed settings for development (e.g., <span>AUTH_COOKIE_SECURE=False</span>).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 dir="auto">Authentication API Endpoints</h3>
+<p dir="auto" style="white-space: pre-wrap;">Based on the <span>urls.py</span> file in the <span>authentication</span> app, the following API endpoints are defined under the <span>auth/</span> namespace (as included in <span>university/urls.py</span> with <span>path("auth/", include(("authentication.urls", "authentication"), namespace="auth"))</span>):</p>
+<div dir="auto">
+Endpoint | HTTP Method | View | Description | Permissions
+-- | -- | -- | -- | --
+/auth/register/ | POST | UserRegistrationAPIView | Registers a new user with email, password, and optional profile details. | AllowAny (public)
+/auth/token/ | POST | CustomTokenObtainPairView | Authenticates a user and returns access/refresh tokens in HTTP-only cookies. | AllowAny (public)
+/auth/token/refresh/ | POST | CustomTokenRefreshView | Refreshes an access token using a valid refresh token from cookies. | AllowAny (public)
+/auth/token/verify/ | POST | TokenVerifyView | Verifies the validity of an access token provided in the cookie. | AllowAny (public)
+/auth/profile/ | GET | UserProfileAPIView | Retrieves the authenticated user’s profile data. | IsAuthenticated
+/auth/logout/ | POST | LogoutAPIView | Logs out the user by clearing tokens and blacklisting the refresh token. | IsAuthenticated
+
+</div>
+<h3 dir="auto">URL Namespace</h3>
+<ul dir="auto">
+<li>All endpoints are prefixed with <span>/auth/</span> due to the URL configuration in <span>university/urls.py</span>.</li>
+<li>The namespace <span>auth</span> ensures unique URL resolution (e.g., <span>reverse('auth:register')</span>).</li>
+</ul>
+<hr>
+<h3 dir="auto">Detailed Notes on Endpoints</h3>
+<ol dir="auto">
+<li><strong>Register (<span>/auth/register/</span>)</strong>
+<ul dir="auto">
+<li><strong>Input</strong>: JSON payload with <span>email</span>, <span>password</span>, <span>first_name</span>, <span>last_name</span>, <span>is_student</span>.</li>
+<li><strong>Output</strong>: Returns serialized user data on successful registration.</li>
+<li><strong>Behavior</strong>: Creates a new user, validates password, and saves optional profile fields.</li>
+</ul>
+</li>
+<li><strong>Token Obtain (<span>/auth/token/</span>)</strong>
+<ul dir="auto">
+<li><strong>Input</strong>: JSON payload with <span>email</span> and <span>password</span>.</li>
+<li><strong>Output</strong>: Sets <span>access_token</span> and <span>refresh_token</span> in HTTP-only cookies; returns user data and a success message.</li>
+<li><strong>Behavior</strong>: Authenticates the user and generates JWT tokens.</li>
+</ul>
+</li>
+<li><strong>Token Refresh (<span>/auth/token/refresh/</span>)</strong>
+<ul dir="auto">
+<li><strong>Input</strong>: Requires a valid <span>refresh_token</span> in the cookie.</li>
+<li><strong>Output</strong>: Sets a new <span>access_token</span> (and optionally a new <span>refresh_token</span> if rotation is enabled) in cookies.</li>
+<li><strong>Behavior</strong>: Refreshes the access token securely.</li>
+</ul>
+</li>
+<li><strong>Token Verify (<span>/auth/token/verify/</span>)</strong>
+<ul dir="auto">
+<li><strong>Input</strong>: Requires an <span>access_token</span> in the cookie.</li>
+<li><strong>Output</strong>: Returns a success response if the token is valid.</li>
+<li><strong>Behavior</strong>: Validates the access token without modifying it.</li>
+</ul>
+</li>
+<li><strong>Profile (<span>/auth/profile/</span>)</strong>
+<ul dir="auto">
+<li><strong>Input</strong>: None (uses authenticated user from token).</li>
+<li><strong>Output</strong>: Returns serialized user data (e.g., <span>email</span>, <span>first_name</span>, <span>last_name</span>).</li>
+<li><strong>Behavior</strong>: Provides profile details for the logged-in user.</li>
+</ul>
+</li>
+<li><strong>Logout (<span>/auth/logout/</span>)</strong>
+<ul dir="auto">
+<li><strong>Input</strong>: Requires a valid <span>refresh_token</span> in the cookie.</li>
+<li><strong>Output</strong>: Clears <span>access_token</span> and <span>refresh_token</span> cookies and blacklists the refresh token.</li>
+<li><strong>Behavior</strong>: Securely logs out the user, preventing reuse of the refresh token.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 dir="auto">Additional Observations</h3>
+<ul dir="auto">
+<li><strong>Custom Authentication</strong>: The <span>CookieJWTAuthentication</span> class ensures tokens are read from cookies, aligning with the HTTP-only approach for enhanced security.</li>
+<li><strong>Error Handling</strong>: Leverages the <span>custom_exception_handler</span> from <span>university/utils.py</span> to provide detailed error responses (e.g., for validation errors, authentication failures).</li>
+<li><strong>Extensibility</strong>: The app is designed to integrate seamlessly with the Next.js frontend, with CORS settings allowing requests from <span>http://localhost:3000</span>.</li>
+<li><strong>Development vs. Production</strong>: The authentication system adapts to environment-specific settings (e.g., secure cookies in production, relaxed in development).</li>
+</ul>
+<hr>
+<h3 dir="auto">Conclusion</h3>
+<p dir="auto" style="white-space: pre-wrap;">The <span>authentication</span> app provides a robust JWT-based authentication system with HTTP-only cookies, ensuring secure token storage and management. The six API endpoints (<span>/auth/register/</span>, <span>/auth/token/</span>, <span>/auth/token/refresh/</span>, <span>/auth/token/verify/</span>, <span>/auth/profile/</span>, <span>/auth/logout/</span>) cover user registration, token management, profile access, and logout functionality. These endpoints are well-documented, permission-controlled, and integrated with the broader <span>university</span> project’s settings and utilities, making them suitable for a Django-Next.js boilerplate.</p><!--EndFragment-->
+</body>
+</html>
+
